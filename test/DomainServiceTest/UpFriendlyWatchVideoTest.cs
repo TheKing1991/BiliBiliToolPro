@@ -239,7 +239,7 @@ public sealed class UpFriendlyWatchVideoTest
 
         public Task<BiliApiResponse<VideoDetail>> GetVideoDetail(GetVideoDetailRequest request, string ck)
         {
-            RequestedAids.Add(aid);
+            RequestedAids.Add(request.aid);
             return Task.FromResult(
                 new BiliApiResponse<VideoDetail>
                 {
