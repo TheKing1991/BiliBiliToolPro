@@ -427,7 +427,7 @@ public class VipBigPointDomainServiceTest
 
     private sealed class FakeVideoDomainService : IVideoDomainService
     {
-        public Task<VideoDetail> GetVideoDetail(string aid) => throw new NotImplementedException();
+        public Task<VideoDetail> GetVideoDetail(string aid, BiliCookie ck) => throw new NotImplementedException();
 
         public Task<RankingInfo> GetRandomVideoOfRanking() => throw new NotImplementedException();
 

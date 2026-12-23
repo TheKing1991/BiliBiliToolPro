@@ -1325,7 +1325,7 @@ public sealed class DonateCoinSelectionBehaviorTest
             _randomVideos[upId] = new Queue<UpVideoInfo>(videos);
         }
 
-        public Task<VideoDetail> GetVideoDetail(string aid)
+        public Task<VideoDetail> GetVideoDetail(string aid, BiliCookie ck)
         {
             return Task.FromResult(
                 new VideoDetail

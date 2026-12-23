@@ -15,7 +15,7 @@ public interface IVideoDomainService : IDomainService
     /// </summary>
     /// <param name="aid"></param>
     /// <returns></returns>
-    Task<VideoDetail> GetVideoDetail(string aid);
+    Task<VideoDetail> GetVideoDetail(string aid, BiliCookie ck);
 
     Task<bool> WatchVideoForUpFriendlyMode(
         VideoDetail video,

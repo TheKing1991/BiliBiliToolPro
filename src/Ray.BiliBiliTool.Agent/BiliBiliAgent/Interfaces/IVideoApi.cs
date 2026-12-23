@@ -105,12 +105,13 @@ public interface IVideoApi : IBiliBiliApi
 public interface IVideoWithoutCookieApi : IVideoApi
 {
     /// <summary>
-    /// 获取视频详情
+    /// 获取视频详情（WBI 签名版，避免 -412，移植自上游 #1239）
     /// </summary>
-    /// <param name="aid"></param>
-    /// <returns></returns>
-    [HttpGet("/x/web-interface/view?aid={aid}")]
-    Task<BiliApiResponse<VideoDetail>> GetVideoDetail(string aid);
+    [HttpGet("/x/web-interface/wbi/view")]
+    Task<BiliApiResponse<VideoDetail>> GetVideoDetail(
+        [PathQuery] GetVideoDetailRequest request,
+        [Header("Cookie")] string ck
+    );
 
     /// <summary>
     /// 获取某分区下X日内排行榜

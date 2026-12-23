@@ -315,7 +315,7 @@ public sealed class DailyTaskAppServiceOutcomeTest
                 return Task.FromResult(owner.VideoResult);
             }
 
-            public Task<VideoDetail> GetVideoDetail(string aid) =>
+            public Task<VideoDetail> GetVideoDetail(string aid, BiliCookie ck) =>
                 throw new NotImplementedException();
 
             public Task<RankingInfo> GetRandomVideoOfRanking() =>

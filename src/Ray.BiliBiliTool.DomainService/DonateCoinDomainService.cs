@@ -151,7 +151,7 @@ public class DonateCoinDomainService(
                 VideoDetail detail;
                 try
                 {
-                    detail = await videoDomainService.GetVideoDetail(video.Aid.ToString());
+                    detail = await videoDomainService.GetVideoDetail(video.Aid.ToString(), ck);
                 }
                 catch (Exception ex)
                 {

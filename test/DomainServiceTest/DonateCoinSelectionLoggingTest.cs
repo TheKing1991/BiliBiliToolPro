@@ -116,7 +116,7 @@ public class DonateCoinSelectionLoggingTest
             },
         ];
 
-        public Task<VideoDetail> GetVideoDetail(string aid)
+        public Task<VideoDetail> GetVideoDetail(string aid, BiliCookie ck)
         {
             return Task.FromResult(
                 new VideoDetail

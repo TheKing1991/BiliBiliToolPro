@@ -32,9 +32,12 @@ public class VideoDomainService(
     /// </summary>
     /// <param name="aid"></param>
     /// <returns></returns>
-    public async Task<VideoDetail> GetVideoDetail(string aid)
+    public async Task<VideoDetail> GetVideoDetail(string aid, BiliCookie ck)
     {
-        var re = await videoWithoutCookieApi.GetVideoDetail(aid);
+        var re = await videoWithoutCookieApi.GetVideoDetail(
+            new GetVideoDetailRequest { aid = aid },
+            ck.ToString()
+        );
         if (re.Code != 0 || re.Data is null)
             throw new InvalidOperationException($"获取视频详情失败：{re.Message}");
         return re.Data;
@@ -286,7 +289,7 @@ public class VideoDomainService(
     {
         if (_dailyTaskOptions.IsUpFriendlyMode)
         {
-            var detail = await GetVideoDetailForPlaybackSession(videoInfo);
+            var detail = await GetVideoDetailForPlaybackSession(videoInfo, ck);
             var succeeded = await WatchVideoForUpFriendlyMode(detail, ck, CancellationToken.None);
             if (succeeded)
             {
@@ -399,7 +402,7 @@ public class VideoDomainService(
     {
         if (_dailyTaskOptions.IsUpFriendlyMode)
         {
-            VideoDetail detail = await GetVideoDetailForPlaybackSession(videoInfo);
+            VideoDetail detail = await GetVideoDetailForPlaybackSession(videoInfo, ck);
             bool succeeded = await WatchVideoForUpFriendlyMode(detail, ck, CancellationToken.None);
             if (succeeded)
             {
@@ -455,7 +458,7 @@ public class VideoDomainService(
         }
     }
 
-    private async Task<VideoDetail> GetVideoDetailForPlaybackSession(VideoInfoDto videoInfo)
+    private async Task<VideoDetail> GetVideoDetailForPlaybackSession(VideoInfoDto videoInfo, BiliCookie ck)
     {
         if (videoInfo.Cid > 0)
         {
@@ -470,7 +473,7 @@ public class VideoDomainService(
             };
         }
 
-        return await GetVideoDetail(videoInfo.Aid);
+        return await GetVideoDetail(videoInfo.Aid, ck);
     }
 
     private int GetPlannedWatchSeconds(long duration)
