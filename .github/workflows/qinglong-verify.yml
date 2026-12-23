@@ -1,6 +1,7 @@
 name: QingLong Verify
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - "qinglong/**"
